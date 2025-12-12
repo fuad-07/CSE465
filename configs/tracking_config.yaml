@@ -1,0 +1,33 @@
+# DeepSORT Tracking Configuration
+
+tracking:
+  # Track management
+  max_age: 30  # Maximum frames to keep track without detection
+  min_hits: 3  # Minimum detections to confirm track
+  
+  # IoU matching
+  min_iou: 0.3  # Minimum IoU for matching
+  
+  # Feature extraction
+  feature_dim: 128
+  use_appearance: true
+  
+  # Motion model
+  motion_model: kalman  # kalman or linear
+  std_dev_pos: 1.0
+  std_dev_vel: 0.5
+
+deepsort:
+  # Hungarian algorithm for matching
+  max_dist: 0.2
+  budget: 100  # Maximum tracks to maintain features
+  
+video_processing:
+  fps: 30
+  skip_frames: 1  # Process every n-th frame
+  
+visualization:
+  draw_tracks: true
+  draw_trajectory: true
+  track_history_length: 50
+  color_scheme: 'hsv'  # hsv or fixed

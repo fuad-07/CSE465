@@ -1,0 +1,101 @@
+# Violation Detection Engine Configuration
+
+violation_thresholds:
+  # Image-based violations
+  no_helmet:
+    confidence: 0.75
+    helmet_proximity: 50  # pixels
+    
+  triple_riding:
+    min_persons: 3
+    proximity_threshold: 100  # pixels
+    
+  overloading:
+    max_persons: 3  # Max allowed persons on vehicle
+    
+  passenger_hanging:
+    outside_threshold: 30  # pixels outside vehicle boundary
+    
+  no_seatbelt:
+    confidence: 0.70
+  
+  # Sequence-based violations
+  red_light_violation:
+    stop_line_distance: 10  # pixels from line
+    confidence: 0.85
+    
+  illegal_parking:
+    stationary_frames: 60  # frames (2 seconds at 30 FPS)
+    min_movement: 5  # pixels per frame
+    restricted_zones:
+      - zone_1: [100, 100, 300, 400]  # [x1, y1, x2, y2]
+      - zone_2: [500, 200, 700, 450]
+    
+  stopping_restricted:
+    stationary_frames: 30
+    restricted_zones:
+      - intersection_a: [150, 150, 350, 350]
+      - intersection_b: [450, 250, 650, 450]
+    
+  blocking_intersection:
+    threshold: 0.5  # % of intersection blocked
+    
+  zebra_crossing_violation:
+    crossing_area: [200, 300, 600, 350]  # Zebra crossing coordinates
+    min_confidence: 0.80
+    
+  wrong_side_driving:
+    direction_threshold: -0.5  # dot product threshold
+    min_track_length: 10
+    
+  lane_violation:
+    lane_width: 100  # pixels
+    lane_markers: [[0, 100], [640, 100], [0, 300], [640, 300]]
+    
+  unsafe_lane_change:
+    tailgate_distance: 50
+    lateral_movement: 30  # pixels
+    
+  tailgating:
+    min_distance: 50  # pixels
+    min_frames: 10
+    
+  illegal_uturn:
+    angle_threshold: 150  # degrees
+    uturn_zones: [[100, 100, 300, 300]]  # Areas where U-turn is banned
+
+# Geometric zones for violations
+zones:
+  red_light_line:
+    x1: 320
+    y1: 200
+    x2: 320
+    y2: 400
+    
+  parking_prohibited:
+    - [50, 50, 150, 600]
+    - [490, 50, 590, 600]
+    
+  intersection_area:
+    x1: 200
+    y1: 200
+    x2: 440
+    y2: 440
+    
+  zebra_crossing:
+    x1: 100
+    y1: 300
+    x2: 540
+    y2: 350
+
+# Output configuration
+output:
+  save_violations: true
+  violation_log: data/results/violations.csv
+  save_frames: true
+  frame_output_dir: data/results/frames
+  visualization:
+    draw_zones: true
+    draw_trajectories: true
+    font_scale: 0.7
+    thickness: 2

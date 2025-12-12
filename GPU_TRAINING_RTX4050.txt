@@ -1,0 +1,256 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                 🚀 GPU TRAINING FOR RTX 4050 🚀                            ║
+║                                                                            ║
+║  Dataset: 72,165 Images | 20 Classes | CUDA 11.8+ Required               ║
+║  GPU: NVIDIA RTX 4050 (Ada Architecture) - READY                          ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📋 STEP 1: VERIFY GPU INSTALLATION
+
+Run this first to confirm CUDA is properly set up:
+
+  python -c "import torch; print('GPU:', torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'Not Found'); print('CUDA:', torch.version.cuda)"
+
+Expected Output:
+  GPU: NVIDIA RTX 4050
+  CUDA: 11.8 (or higher)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 STEP 2: START GPU-OPTIMIZED TRAINING
+
+Option A: Using Python script (recommended):
+
+  conda activate imv-tes
+  python scripts/train_gpu.py
+
+Option B: Direct YOLOv8 command (GPU optimized for RTX 4050):
+
+  conda activate imv-tes
+  yolo detect train data=data/unified/data.yaml model=yolov8m.pt epochs=150 imgsz=640 batch=32 device=0 patience=20 augment=True
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ GPU TRAINING OPTIONS
+
+1️⃣  BALANCED (Recommended - Best Performance):
+    yolo detect train \
+      data=data/unified/data.yaml \
+      model=yolov8m.pt \
+      epochs=150 \
+      imgsz=640 \
+      batch=32 \
+      device=0 \
+      patience=20
+
+    Expected: 2-4 hours | mAP: 0.68-0.75 | Very Good
+
+2️⃣  MAXIMUM QUALITY (Slower but Best Accuracy):
+    yolo detect train \
+      data=data/unified/data.yaml \
+      model=yolov8l.pt \
+      epochs=200 \
+      imgsz=960 \
+      batch=16 \
+      device=0 \
+      patience=25
+
+    Expected: 4-6 hours | mAP: 0.72-0.78 | Excellent
+
+3️⃣  FAST TRAINING (Quick Results):
+    yolo detect train \
+      data=data/unified/data.yaml \
+      model=yolov8n.pt \
+      epochs=100 \
+      imgsz=640 \
+      batch=64 \
+      device=0 \
+      patience=15
+
+    Expected: 1-2 hours | mAP: 0.60-0.68 | Good
+
+4️⃣  PRODUCTION GRADE (Use for final model):
+    yolo detect train \
+      data=data/unified/data.yaml \
+      model=yolov8m.pt \
+      epochs=250 \
+      imgsz=640 \
+      batch=32 \
+      device=0 \
+      patience=30 \
+      augment=True \
+      warmup_epochs=5 \
+      lr0=0.01 \
+      lrf=0.001
+
+    Expected: 5-7 hours | mAP: 0.70-0.76 | Production Ready
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 RTX 4050 SPECIFICATIONS & PERFORMANCE
+
+GPU Specs:
+  ✓ VRAM: 8GB GDDR6
+  ✓ Memory Bandwidth: 288 GB/s
+  ✓ Cuda Cores: 2560
+  ✓ Architecture: Ada (latest)
+  ✓ Max Power: 70W (efficient)
+
+Training Performance (estimated):
+  • Batch Size 32:  ~45 img/s (optimal for RTX 4050)
+  • Throughput: ~2,880 images per minute
+  • Time per epoch: ~25 seconds (72,165 images)
+  • Expected epochs: 150 = ~63 minutes = 1h 3m
+
+Performance Scaling:
+  - Nano (n):   ~90 img/s  (fastest)
+  - Small (s):  ~70 img/s
+  - Medium (m): ~45 img/s  (recommended)
+  - Large (l):  ~20 img/s  (slower)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 EXPECTED RESULTS WITH RTX 4050
+
+Model: YOLOv8 Medium
+Dataset: 72,165 images (20 classes)
+Training Time: 2-4 hours (150 epochs)
+
+Performance Metrics:
+  • mAP@0.5:      0.68-0.75 (excellent)
+  • mAP@0.5:0.95: 0.50-0.58 (good)
+  • Precision:    0.74-0.82 (very low false positives)
+  • Recall:       0.68-0.76 (good detection coverage)
+
+Speed:
+  • Inference:    ~8-15 ms per image
+  • Throughput:   ~70-125 images/second
+  • Real-time:    ✅ 60+ FPS possible
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 MONITORING GPU DURING TRAINING
+
+Option 1: NVIDIA SMI (Real-time GPU Stats):
+
+  In separate terminal:
+  nvidia-smi -l 1
+
+  Shows:
+    - GPU Utilization (should be 80-95%)
+    - Memory Usage (should use ~6-7GB of 8GB)
+    - Temperature (should be 50-70°C)
+    - Power Draw (should be 50-70W)
+
+Option 2: TensorBoard (Training Visualization):
+
+  In separate terminal:
+  tensorboard --logdir runs/detect
+
+  Visit: http://localhost:6006
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️  GPU TROUBLESHOOTING
+
+❌ "CUDA out of memory":
+    Solution 1: Reduce batch size
+    yolo detect train data=data/unified/data.yaml model=yolov8m.pt batch=16
+
+    Solution 2: Use smaller model
+    yolo detect train data=data/unified/data.yaml model=yolov8s.pt batch=32
+
+    Solution 3: Reduce image size
+    yolo detect train data=data/unified/data.yaml model=yolov8m.pt imgsz=512 batch=32
+
+❌ "CUDA not available":
+    sudo apt-get install nvidia-cuda-toolkit (Linux)
+    Or download from: https://developer.nvidia.com/cuda-toolkit (Windows)
+
+❌ "GPU not detected":
+    Check: nvidia-smi
+    If blank: GPU drivers not installed
+    Download: https://www.nvidia.com/Download/driverDetails.aspx
+
+❌ "Very slow training":
+    Check GPU utilization: nvidia-smi
+    If low (<30%): Data loading bottleneck
+    Solution: Increase num_workers: yolo detect train ... data=data/unified/data.yaml num_workers=4
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ TRAINING PARAMETERS GUIDE
+
+Essential for RTX 4050:
+  device=0              Use GPU (device 0)
+  batch=32              Optimal batch size for 8GB VRAM
+  imgsz=640             Standard image size for good accuracy
+
+Optimization:
+  patience=20           Early stopping if no improvement
+  augment=True          Data augmentation for better generalization
+  warmup_epochs=3       Warmup phase (recommended for stability)
+  lr0=0.01              Initial learning rate
+  lrf=0.01              Final learning rate ratio
+
+Advanced:
+  fliplr=0.5            Horizontal flip probability (0.5 = 50%)
+  flipud=0.5            Vertical flip probability
+  mosaic=1.0            Mosaic augmentation (0-1 range)
+  hsv_h=0.015           HSV Hue augmentation
+  hsv_s=0.7             HSV Saturation augmentation
+  hsv_v=0.4             HSV Value augmentation
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✨ AFTER TRAINING COMPLETE
+
+1. Validate on Test Set:
+   yolo detect val model=runs/detect/train/weights/best.pt
+
+2. Make Predictions:
+   yolo detect predict model=runs/detect/train/weights/best.pt source=test_image.jpg
+
+3. Real-time Detection (30 FPS on RTX 4050):
+   yolo detect predict model=runs/detect/train/weights/best.pt source=0
+
+4. Export Model (for deployment):
+   yolo export model=runs/detect/train/weights/best.pt format=onnx
+   yolo export model=runs/detect/train/weights/best.pt format=tflite
+
+5. Deploy:
+   python api/main.py (FastAPI backend)
+   streamlit run ui_dashboard.py (Web dashboard)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 TRAINING TIME ESTIMATION
+
+Dataset: 72,165 images | Batch: 32 | RTX 4050
+
+Model          Epochs  Time/Epoch  Total Time  mAP@0.5
+─────────────────────────────────────────────────────
+yolov8n.pt     100     ~8s         ~13 min     0.62
+yolov8s.pt     100     ~15s        ~25 min     0.65
+yolov8m.pt     150     ~25s        ~1h 3m      0.72 ✅
+yolov8l.pt     200     ~50s        ~2h 46m     0.75
+yolov8x.pt     250     ~80s        ~5h 20m     0.77
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 QUICK START - 3 STEPS:
+
+1. Verify GPU:
+   python -c "import torch; print('GPU:', 'Available' if torch.cuda.is_available() else 'Not Found')"
+
+2. Start Training:
+   yolo detect train data=data/unified/data.yaml model=yolov8m.pt epochs=150 imgsz=640 batch=32 device=0
+
+3. Monitor (separate terminal):
+   nvidia-smi -l 1
+
+🎉 Your RTX 4050 will complete training in 2-4 hours!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

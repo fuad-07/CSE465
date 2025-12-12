@@ -1,0 +1,58 @@
+# YOLOv8 Training Configuration
+
+training:
+  epochs: 100
+  batch_size: 16
+  img_size: 640
+  device: 0  # GPU device, use -1 for CPU
+  patience: 20  # Early stopping patience
+  
+  # Learning rate
+  lr0: 0.01
+  lrf: 0.01
+  
+  # Augmentation
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 10.0
+  translate: 0.1
+  scale: 0.5
+  flipud: 0.0
+  fliplr: 0.5
+  mosaic: 1.0
+
+model:
+  variant: m  # s (small), m (medium), l (large), x (xlarge)
+  pretrained: true
+  
+  # Output
+  save_dir: models/weights
+  project: runs/detect
+  name: yolov8_custom
+  
+dataset:
+  path: data/datasets
+  train: images/train
+  val: images/val
+  test: images/test
+  
+  # Classes
+  nc: 20  # Number of classes
+  names: [
+    'car', 'motorcycle', 'bus', 'truck', 'rickshaw',
+    'cng', 'bicycle', 'pedestrian', 'helmet',
+    'traffic_light_red', 'traffic_light_green', 'traffic_light_yellow',
+    'lane_marker', 'zebra_crossing', 'road_sign', 'person',
+    'bicycle_rider', 'motorcycle_rider', 'seatbelt', 'easybike'
+  ]
+
+validation:
+  conf: 0.5
+  iou: 0.6
+  max_det: 300
+  
+evaluation:
+  metrics: ['mAP', 'precision', 'recall', 'f1']
+  save_json: true
+  save_plot: true
