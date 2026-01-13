@@ -26,7 +26,7 @@ def main():
     
     # Paths
     base_dir = Path(__file__).parent
-    data_yaml = base_dir / "data" / "unified" / "data.yaml"
+    data_yaml = base_dir / "data" / "unified_dataset" / "data.yaml"
     
     # Verify dataset
     if not data_yaml.exists():
@@ -36,7 +36,7 @@ def main():
     print(f"\n✅ Dataset config found: {data_yaml}")
     
     # Clean corrupted model
-    model_file = base_dir / "yolov8m.pt"
+    model_file = base_dir / "yolov8s.pt"
     if model_file.exists():
         try:
             print("\n🧹 Cleaning corrupted model file...")
@@ -46,12 +46,12 @@ def main():
             pass
     
     # Load model (will auto-download if missing)
-    print("\n🤖 Loading YOLOv8 Medium model...")
-    model = YOLO('yolov8m.pt')
+    print("\n🤖 Loading YOLOv8 Small model...")
+    model = YOLO('yolov8s.pt')
     
     # Start training
     print("\n🚀 Starting training...")
-    print("  Model: YOLOv8 Medium")
+    print("  Model: YOLOv8 Small")
     print("  Epochs: 150")
     print("  Batch Size: 32")
     print("  Image Size: 640")

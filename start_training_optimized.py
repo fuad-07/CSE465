@@ -44,7 +44,7 @@ def main():
     
     # Paths
     base_dir = Path(__file__).parent
-    data_yaml = base_dir / "data" / "unified" / "data.yaml"
+    data_yaml = base_dir / "data" / "unified_dataset" / "data.yaml"
     
     # Verify dataset
     if not data_yaml.exists():
@@ -54,7 +54,7 @@ def main():
     print(f"\n✅ Dataset config found: {data_yaml}")
     
     # Clean corrupted model
-    model_file = base_dir / "yolov8m.pt"
+    model_file = base_dir / "yolov8s.pt"
     if model_file.exists():
         try:
             print("\n🧹 Cleaning corrupted model file...")
@@ -64,18 +64,18 @@ def main():
             pass
     
     # Load model (will auto-download if missing)
-    print("\n🤖 Loading YOLOv8 Medium model...")
-    model = YOLO('yolov8m.pt')
+    print("\n🤖 Loading YOLOv8 Small model...")
+    model = YOLO('yolov8s.pt')
     
     # Training parameters optimized for 6GB GPU
-    batch_size = 16  # Reduced from 32 (critical for 6GB VRAM)
+    batch_size = 12  # Further reduced to prevent CPU memory issues
     imgsz = 640
-    epochs = 150
+    epochs = 75  # Reduced from 150 to shorten training time
     patience = 20
     
     # Start training with memory-optimized settings
     print("\n🚀 Starting training with memory optimization...")
-    print("  Model: YOLOv8 Medium")
+    print("  Model: YOLOv8 Small")
     print(f"  Epochs: {epochs}")
     print(f"  Batch Size: {batch_size} (optimized for 6GB VRAM)")
     print(f"  Image Size: {imgsz}")
@@ -101,8 +101,10 @@ def main():
         # Memory optimization settings
         half=True,  # Use FP16 (half precision) to reduce memory
         cache=False,  # Don't cache images in memory
-        workers=2,  # Reduced workers to save memory
+        workers=1,  # Single worker to prevent CPU memory overflow
         optimizer='SGD',  # Lighter optimizer than Adam
+        mosaic=0.5,  # Reduce mosaic augmentation probability
+        copy_paste=0.0,  # Disable copy-paste augmentation to save memory
         close_mosaic=10,  # Disable mosaic augmentation in last 10 epochs to save memory
     )
     
